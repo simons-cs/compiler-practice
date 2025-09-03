@@ -1,0 +1,17 @@
+# Java build artifacts
+*.class
+
+# Output files
+*.out
+*.outderivation
+*.outsyntaxerrors
+*.moon
+*.assembly
+
+# System files
+.DS_Store
+__MACOSX/
+
+# IDE configs
+.idea/
+.vscode/

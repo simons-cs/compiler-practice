@@ -1,0 +1,245 @@
+	entry
+	addi r14, r0, topaddr
+main
+	addi r1, r0, 64
+	addi r2, r0, arr
+	addi r3, r0, 0
+	muli r3, r3, 4
+	add r4, r2, r3
+	lw r2, 0(r4)
+	sw 0(r4), r1
+
+	addi r1, r0, 34
+	addi r2, r0, arr
+	addi r3, r0, 1
+	muli r3, r3, 4
+	add r4, r2, r3
+	lw r2, 0(r4)
+	sw 0(r4), r1
+
+	addi r1, r0, 25
+	addi r2, r0, arr
+	addi r3, r0, 2
+	muli r3, r3, 4
+	add r4, r2, r3
+	lw r2, 0(r4)
+	sw 0(r4), r1
+
+	addi r1, r0, 12
+	addi r2, r0, arr
+	addi r3, r0, 3
+	muli r3, r3, 4
+	add r4, r2, r3
+	lw r2, 0(r4)
+	sw 0(r4), r1
+
+	addi r1, r0, 22
+	addi r2, r0, arr
+	addi r3, r0, 4
+	muli r3, r3, 4
+	add r4, r2, r3
+	lw r2, 0(r4)
+	sw 0(r4), r1
+
+	addi r1, r0, 11
+	addi r2, r0, arr
+	addi r3, r0, 5
+	muli r3, r3, 4
+	add r4, r2, r3
+	lw r2, 0(r4)
+	sw 0(r4), r1
+
+	addi r1, r0, 90
+	addi r2, r0, arr
+	addi r3, r0, 6
+	muli r3, r3, 4
+	add r4, r2, r3
+	lw r2, 0(r4)
+	sw 0(r4), r1
+
+	subi r14, r14, 8
+	addi r1, r0, arr
+	sw 0(r14), r1
+	addi r2, r0, 7
+	sw 4(r14), r2
+	jl r15, printArray
+	addi r14, r14, 8
+
+	subi r14, r14, 8
+	addi r1, r0, arr
+	sw 0(r14), r1
+	addi r2, r0, 7
+	sw 4(r14), r2
+	jl r15, bubbleSort
+	addi r14, r14, 8
+
+	subi r14, r14, 8
+	addi r1, r0, arr
+	sw 0(r14), r1
+	addi r2, r0, 7
+	sw 4(r14), r2
+	jl r15, printArray
+	addi r14, r14, 8
+
+	hlt
+
+bubbleSort
+	lw r1, 4(r14)
+	sw -4(r14), r1
+
+	addi r1, r0, 0
+	sw -8(r14), r1
+
+	addi r1, r0, 0
+	sw -12(r14), r1
+
+	addi r1, r0, 0
+	sw -16(r14), r1
+
+	while_i_bubbleSort
+
+	lw r1, -8(r14)
+	lw r2, -4(r14)
+	addi r3, r0, 1
+	sub r2, r2, r3
+	clt r3, r1, r2
+
+	bz r3, end_while_i_bubbleSort
+
+	addi r4, r0, 0
+	sw -12(r14), r4
+
+	while_j_bubbleSort
+
+	lw r4, -12(r14)
+	lw r5, -4(r14)
+	lw r6, -8(r14)
+	sub r5, r5, r6
+	addi r6, r0, 1
+	sub r5, r5, r6
+	clt r6, r4, r5
+
+	bz r6, end_while_j_bubbleSort
+
+	lw r7, 0(r14)
+	lw r8, -12(r14)
+	muli r8, r8, 4
+	add r9, r7, r8
+	lw r7, 0(r9)
+	lw r8, 0(r14)
+	lw r9, -12(r14)
+	addi r10, r0, 1
+	add r9, r9, r10
+	muli r9, r9, 4
+	add r10, r8, r9
+	lw r8, 0(r10)
+	cgt r9, r7, r8
+
+	bz r9, else_r6
+
+	lw r7, 0(r14)
+	lw r8, -12(r14)
+	muli r8, r8, 4
+	add r9, r7, r8
+	lw r7, 0(r9)
+	sw -16(r14), r7
+
+	lw r7, 0(r14)
+	lw r8, -12(r14)
+	addi r9, r0, 1
+	add r8, r8, r9
+	muli r8, r8, 4
+	add r9, r7, r8
+	lw r7, 0(r9)
+	lw r8, 0(r14)
+	lw r9, -12(r14)
+	muli r9, r9, 4
+	add r10, r8, r9
+	lw r8, 0(r10)
+	sw 0(r10), r7
+
+	lw r7, -16(r14)
+	lw r8, 0(r14)
+	lw r9, -12(r14)
+	addi r10, r0, 1
+	add r9, r9, r10
+	muli r9, r9, 4
+	add r10, r8, r9
+	lw r8, 0(r10)
+	sw 0(r10), r7
+
+	j end_if_r6
+	else_r6
+	end_if_r6
+
+	lw r4, -12(r14)
+	addi r5, r0, 1
+	add r4, r4, r5
+	sw -12(r14), r4
+
+	j while_j_bubbleSort
+	end_while_j_bubbleSort
+
+
+	lw r1, -8(r14)
+	addi r2, r0, 1
+	add r1, r1, r2
+	sw -8(r14), r1
+
+	j while_i_bubbleSort
+	end_while_i_bubbleSort
+
+	jr r15
+
+printArray
+	lw r1, 4(r14)
+	sw -4(r14), r1
+
+	addi r1, r0, 0
+	sw -8(r14), r1
+
+	while_i_printArray
+
+	lw r1, -8(r14)
+	lw r2, -4(r14)
+	clt r3, r1, r2
+
+	bz r3, end_while_i_printArray
+
+	lw r1, 0(r14)
+	lw r2, -8(r14)
+	muli r2, r2, 4
+	add r3, r1, r2
+	lw r1, 0(r3)
+
+	subi r14, r14, 8
+	sw   -4(r14), r15 
+    sw   -8(r14), r1
+    addi r1, r0, buf
+    sw   -12(r14), r1
+    jl   r15, intstr          
+    sw   -8(r14), r13
+    jl   r15, putstr         
+    addi r1, r0, cr
+    sw   -8(r14), r1
+    jl   r15, putstr          
+    lw   r15, -4(r14)   
+
+	addi r14, r14, 8
+
+	lw r1, -8(r14)
+	addi r2, r0, 1
+	add r1, r1, r2
+	sw -8(r14), r1
+
+	j while_i_printArray
+	end_while_i_printArray
+
+	jr r15
+
+	align
+	dw 0
+
+arr	res 28
+buf	res 12
+cr	db 13 , 10 , 0
